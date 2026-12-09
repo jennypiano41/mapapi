@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7f2">
+    <meta name="description" content="장소를 검색해 자동차 이동 거리와 지도를 확인하세요.">
+    <title>어디까지 갈까? — 거리 측정</title>
+    <link rel="preconnect" href="https://nominatim.openstreetmap.org">
+    <link rel="preconnect" href="https://router.project-osrm.org">
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="어디까지 갈까 홈">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path d="M5 22.5 11 8l6 16 5-12 5 10.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="5" cy="22.5" r="2.5" fill="#F5B84B"/>
+              <circle cx="27" cy="22.5" r="2.5" fill="#3E785A"/>
+            </svg>
+          </span>
+          <span>길곁 <span class="brand-light">거리 측정</span></span>
+        </a>
+        <span class="topbar-note"><span class="live-dot"></span> OpenStreetMap 기반</span>
+      </header>
+
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow"><span class="eyebrow-line"></span> YOUR NEXT JOURNEY</p>
+        <h1 id="page-title">어디까지 갈까<span class="title-period">?</span></h1>
+        <p class="intro-copy">장소를 검색하고, 두 지점 사이의 거리를 확인해 보세요.</p>
+      </section>
+
+      <section class="planner-card" aria-label="거리 측정">
+        <div class="route-rail" aria-hidden="true">
+          <span class="rail-point rail-start"></span>
+          <span class="rail-line"></span>
+          <span class="rail-point rail-end"></span>
+        </div>
+
+        <div class="locations">
+          <div class="location-field" data-field="origin">
+            <label for="origin-input">출발지</label>
+            <div class="input-row">
+              <input id="origin-input" type="search" placeholder="예: 서울역" autocomplete="off" aria-describedby="origin-status">
+              <button class="search-button" type="button" aria-label="출발지 검색">검색</button>
+            </div>
+            <p class="field-status" id="origin-status" aria-live="polite">장소 이름이나 주소를 입력해 주세요.</p>
+            <ul class="results" id="origin-results" hidden></ul>
+            <div class="selected-place" id="origin-selected" hidden></div>
+          </div>
+
+          <div class="field-divider"></div>
+
+          <div class="location-field" data-field="destination">
+            <label for="destination-input">도착지</label>
+            <div class="input-row">
+              <input id="destination-input" type="search" placeholder="예: 부산역" autocomplete="off" aria-describedby="destination-status">
+              <button class="search-button" type="button" aria-label="도착지 검색">검색</button>
+            </div>
+            <p class="field-status" id="destination-status" aria-live="polite">장소 이름이나 주소를 입력해 주세요.</p>
+            <ul class="results" id="destination-results" hidden></ul>
+            <div class="selected-place" id="destination-selected" hidden></div>
+          </div>
+        </div>
+
+        <button class="measure-button" id="measure-button" type="button" disabled>
+          <span>거리 확인하기</span>
+          <span class="button-arrow" aria-hidden="true">→</span>
+        </button>
+        <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="distance-card" id="distance-card" aria-live="polite" hidden>
+        <div class="distance-topline">
+          <span class="distance-label">자동차 이동 거리</span>
+          <span class="route-badge"><span aria-hidden="true">✦</span> 추천 경로</span>
+        </div>
+        <div class="distance-value"><span id="distance-value">—</span><span class="distance-unit">km</span></div>
+        <div class="route-summary">
+          <span class="summary-origin" id="summary-origin"></span>
+          <span class="summary-arrow" aria-hidden="true">→</span>
+          <span class="summary-destination" id="summary-destination"></span>
+        </div>
+        <a class="map-link" id="map-link" href="#" target="_blank" rel="noopener noreferrer">
+          <span class="map-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" stroke="currentColor" stroke-width="1.7"/>
+              <circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.7"/>
+            </svg>
+          </span>
+          <span>지도에서 보기</span>
+          <span class="link-arrow" aria-hidden="true">↗</span>
+        </a>
+        <p class="map-credit">지도 및 경로 제공: OpenStreetMap · OSRM</p>
+      </section>
+
+      <footer class="page-footer">
+        <span>© OpenStreetMap contributors</span>
+        <span class="footer-separator">·</span>
+        <span>경로는 도로 상황에 따라 달라질 수 있어요.</span>
+      </footer>
+    </main>
+  </body>
+</html>
